@@ -230,7 +230,7 @@ const MENSAGEM = "Oi, Yuri! Vi o vídeo e quero saber como a IA pode trabalhar n
  function suspend(){body.classList.toggle('suspended',document.hidden||dlg.open)}
  document.addEventListener('visibilitychange',suspend);
  function showEnd(yes){final.hidden=!yes;info.hidden=yes}
- const VIDEO_SRC = ""; // Defina aqui o arquivo final ou anexe-o pelo editor.
+ const VIDEO_SRC = "video/akamatron_intro_v2_1080p.mp4";
  if(VIDEO_SRC && !film.hasAttribute('src'))film.src=VIDEO_SRC;
  function play(){
   if(!film.getAttribute('src')){openDemo();return}
@@ -287,4 +287,4 @@ const MENSAGEM = "Oi, Yuri! Vi o vídeo e quero saber como a IA pode trabalhar n
 
 <dialog id="demo" aria-labelledby="demoTitle"><button id="exitDemo" aria-label="Fechar prévia">×</button><small>PRÉVIA · EXEMPLO ILUSTRATIVO</small><h2 id="demoTitle">Você aprovaria esta nota?</h2><aside>Pedido <b>R$ 1.280,00</b><br>Nota fiscal <b>R$ 1.820,00</b></aside><p id="explain" aria-live="polite"></p><button class="watch" id="step"></button></dialog><script>
 const demoBox=document.querySelector('#demo'),stepBtn=document.querySelector('#step');
-function openDemo(){let n=0;function paint(){document.querySelector('#explain').textContent=['A nota chegou à pasta da empresa. O agente localiza o pedido na planilha e compara os dois valores.','A nota veio R$ 540,00 acima do pedido. O agente separa os dois documentos para você revisar. Nenhum pagamento foi liberado.','Você decide se pede uma correção ou aceita a diferença. Agora pense na sua empresa: qual conferência você gostaria de receber pronta?'][n];stepBtn.textContent=['Ver o que a IA encontrou','E o que eu decido?','Explorar o episódio'][n]}paint();demoBox.showModal();stepBtn.onclick=()=>{if(++n<3)paint();else{demoBox.close();document.querySelector('#faixa').scrollIntoView()}}}document.querySelector('#exitDemo').onclick=()=>demoBox.close();if(document.querySelector('#filme').getAttribute('src'))document.querySelectorAll('[data-assistir] span').forEach(el=>el.textContent='Assistir ao episódio');</script></body></html>
+function openDemo(){let n=0;function paint(){document.querySelector('#explain').textContent=['A nota chegou à pasta da empresa. O agente localiza o pedido na planilha e compara os dois valores.','A nota veio R$ 540,00 acima do pedido. O agente separa os dois documentos para você revisar. Nenhum pagamento foi liberado.','Você decide se pede uma correção ou aceita a diferença. Agora pense na sua empresa: qual conferência você gostaria de receber pronta?'][n];stepBtn.textContent=['Ver o que a IA encontrou','E o que eu decido?','Explorar o episódio'][n]}paint();demoBox.showModal();stepBtn.onclick=()=>{if(++n<3)paint();else{demoBox.close();document.querySelector('#faixa').scrollIntoView()}}}document.querySelector('#exitDemo').onclick=()=>demoBox.close();</script></body></html>

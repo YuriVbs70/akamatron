@@ -373,6 +373,22 @@ h2{font-weight:750}
 .still .surge{opacity:1;translate:none;transition:none}
 .still .copy>*,.still .compra:after,.still .botao.fogo:after,.still .duvidas details p{animation:none}
 @media print{.surge{opacity:1;translate:none}}
+/* ===== simulador: a promessa em números do próprio visitante ===== */
+.simulador{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);max-width:1180px;align-items:stretch}
+#conta{display:grid;gap:26px;align-content:center}
+#conta label{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:end;color:#c3c7d0;font-size:clamp(15px,1.1vw,18px);line-height:1.4}
+#conta b{color:#fff;font-size:1.25em;white-space:nowrap}
+#conta input{grid-column:1/-1;width:100%;margin:0;height:28px;accent-color:#ff4935;cursor:pointer}
+.resultado{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:clamp(22px,3vw,40px);border-radius:20px;background:radial-gradient(130% 130% at 50% 0,#18264a,#0b0f1a 70%);border:1px solid #9bbcff38}
+.resultado p{margin:0;color:#aab4cf}
+.resultado strong{font:400 clamp(64px,7vw,112px)/1.2 Cartaz,Impact,sans-serif;color:#fff}
+.valores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.valores div{display:grid;gap:4px;padding:14px 6px;border-radius:12px;background:#ffffff0d}
+.valores b{font:400 clamp(24px,2.6vw,40px)/1.3 Cartaz,Impact,sans-serif;color:#ff8a70;white-space:nowrap}
+.valores small{color:#aab4cf;font-size:13px}
+.aviso{max-width:52em;margin:16px 0 0;color:#8f95a1;font-size:13px;line-height:1.55}
+@media(max-width:800px){.simulador{grid-template-columns:1fr}}
+#conta small{color:#8f95a1;font-size:.85em}
 </style><!-- Anton: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -505,6 +521,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <li><h3>Informação fácil de achar</h3><p>Em vez de procurar em pastas, planilhas e conversas, a equipe pergunta.</p></li>
 <li><h3>Tempo para o que importa</h3><p>Sobra mais espaço para atender bem, vender e decidir.</p></li>
 </ul>
+</section>
+
+<section class="bloco" id="conta-bloco" aria-labelledby="t-conta">
+<p class="olho">Simule com os seus números</p>
+<h2 id="t-conta">Quanto custa o trabalho repetido na sua empresa?</h2>
+<div class="simulador">
+<form id="conta" onsubmit="return false">
+<label>Pessoas na equipe <b id="o-pessoas">3</b><input type="range" name="pessoas" min="1" max="30" value="3"></label>
+<label><span>Tempo gasto por dia em atividades feitas manualmente <small>(por pessoa)</small></span> <b id="o-horas">2 h</b><input type="range" name="horas" min="0.5" max="6" step="0.5" value="2"></label>
+<label>Custo de uma hora de trabalho, com encargos <b id="o-custo">R$ 25</b><input type="range" name="custo" min="10" max="100" step="5" value="25"></label>
+<label>Estimativa de quanto disso um agente poderia assumir <b id="o-parte">40%</b><input type="range" name="parte" min="10" max="80" step="5" value="40"></label>
+</form>
+<div class="resultado" aria-live="polite">
+<p>Tempo que voltaria para a equipe</p>
+<strong id="r-horas">53 h</strong>
+<p>por mês, cerca de <span id="r-dias">6,6</span> dias de trabalho</p>
+<div class="valores"><div><b id="r-mes">R$ 1.325</b><small>em horas por mês</small></div><div><b id="r-ano">R$ 15.900</b><small>em horas por ano</small></div></div>
+<a class="botao fogo" href="#contratar">Quero o número real da minha empresa</a>
+</div>
+</div>
+<p class="aviso">Simulação com os valores que você escolher, sem contar implantação e mensalidade. Não é garantia de economia: o diagnóstico é que avalia o seu caso.</p>
 </section>
 
 <section class="bloco" aria-labelledby="t-como">
@@ -665,6 +702,20 @@ const MENSAGEM = "Oi, Yuri! Vi o vídeo e quero saber como a IA pode trabalhar n
  observar(faixa,[...faixa.querySelectorAll('.card')],.08);
  document.querySelectorAll('.ganhos,.passos').forEach(g=>observar(g,[...g.children],.1));
  document.querySelectorAll('.bloco>.olho,.bloco>h2,.texto p,.compra,.conversar,.duvidas details,.tela,.pe').forEach(el=>observar(el,[el],0));
+})();
+</script>
+<script>
+(()=>{
+ const f=document.getElementById('conta');if(!f)return;
+ const $=id=>document.getElementById(id),v=n=>+f.elements[n].value,br=n=>n.toLocaleString('pt-BR'),reais=n=>'R$ '+br(n);
+ function calcular(){
+  const horas=Math.round(v('pessoas')*v('horas')*22*v('parte')/100),mes=horas*v('custo'); // 22 dias úteis
+  $('o-pessoas').textContent=v('pessoas');$('o-horas').textContent=br(v('horas'))+' h';
+  $('o-custo').textContent=reais(v('custo'));$('o-parte').textContent=v('parte')+'%';
+  $('r-horas').textContent=br(horas)+' h';$('r-dias').textContent=br(Math.round(horas/8*10)/10);
+  $('r-mes').textContent=reais(mes);$('r-ano').textContent=reais(mes*12);
+ }
+ f.addEventListener('input',calcular);calcular();
 })();
 </script>
 </body></html>

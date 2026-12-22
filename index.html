@@ -358,6 +358,15 @@ h2{font-weight:750}
 .duvidas details p{padding:0 0 22px;max-width:44em}
 @media(max-width:1000px){.texto{grid-template-columns:1fr;max-width:40em}.passos,.ganhos{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.passos,.ganhos,.compra{grid-template-columns:1fr}.bloco{padding:46px 0}}
+/* computador: leitura em uma coluna só, ao lado do título */
+@media(min-width:1001px){
+ #entenda{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;column-gap:clamp(48px,6vw,112px);align-content:start}
+ #entenda>.olho,#entenda>h2{grid-column:1}
+ #entenda>h2{margin:0}
+ #entenda>.texto{grid-column:2;grid-row:1/span 2;display:block;max-width:38em}
+ #entenda .texto p{margin:0 0 22px;font-size:clamp(18px,1.3vw,22px)}
+ #entenda .texto p:last-child{margin:32px 0 0;padding-left:22px;border-left:3px solid var(--fire);color:#fff;font-weight:600}
+}
 /* ===== movimentos leves (param no botão de pausa e em "reduzir movimento") ===== */
 .surge{opacity:0;translate:0 24px}
 .surge.veio{opacity:1;translate:0 0;transition:opacity .7s var(--atraso,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--atraso,0s)}

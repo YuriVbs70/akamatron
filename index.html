@@ -381,6 +381,7 @@ h2{font-weight:750}
 #conta input{grid-column:1/-1;width:100%;margin:0;height:28px;accent-color:#ff4935;cursor:pointer}
 .resultado{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:clamp(22px,3vw,40px);border-radius:20px;background:radial-gradient(130% 130% at 50% 0,#18264a,#0b0f1a 70%);border:1px solid #9bbcff38}
 .resultado p{margin:0;color:#aab4cf}
+#r-conta{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #ffffff1f;color:#e4e6ec;line-height:1.55}
 .resultado strong{font:400 clamp(64px,7vw,112px)/1.2 Cartaz,Impact,sans-serif;color:#fff}
 .valores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .valores div{display:grid;gap:4px;padding:14px 6px;border-radius:12px;background:#ffffff0d}
@@ -534,9 +535,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <label>Estimativa de quanto disso um agente poderia assumir <b id="o-parte">40%</b><input type="range" name="parte" min="10" max="80" step="5" value="40"></label>
 </form>
 <div class="resultado" aria-live="polite">
+<p id="r-conta"></p>
 <p>Tempo que voltaria para a equipe</p>
 <strong id="r-horas">53 h</strong>
-<p>por mês, cerca de <span id="r-dias">6,6</span> dias de trabalho</p>
+<p id="r-dias">por mês, cerca de 6,6 dias de trabalho</p>
 <div class="valores"><div><b id="r-mes">R$ 1.325</b><small>em horas por mês</small></div><div><b id="r-ano">R$ 15.900</b><small>em horas por ano</small></div></div>
 <a class="botao fogo" href="#contratar">Quero o número real da minha empresa</a>
 </div>
@@ -709,10 +711,12 @@ const MENSAGEM = "Oi, Yuri! Vi o vídeo e quero saber como a IA pode trabalhar n
  const f=document.getElementById('conta');if(!f)return;
  const $=id=>document.getElementById(id),v=n=>+f.elements[n].value,br=n=>n.toLocaleString('pt-BR'),reais=n=>'R$ '+br(n);
  function calcular(){
-  const horas=Math.round(v('pessoas')*v('horas')*22*v('parte')/100),mes=horas*v('custo'); // 22 dias úteis
+  const manual=v('pessoas')*v('horas')*22,horas=Math.round(manual*v('parte')/10)/10,mes=Math.round(horas*v('custo')); // 22 dias úteis
+  $('r-conta').textContent=`${v('pessoas')} ${v('pessoas')>1?'pessoas':'pessoa'} × ${br(v('horas'))} h × 22 dias = ${br(manual)} h manuais por mês. O agente assume ${v('parte')}% disso.`;
   $('o-pessoas').textContent=v('pessoas');$('o-horas').textContent=br(v('horas'))+' h';
   $('o-custo').textContent=reais(v('custo'));$('o-parte').textContent=v('parte')+'%';
-  $('r-horas').textContent=br(horas)+' h';$('r-dias').textContent=br(Math.round(horas/8*10)/10);
+  $('r-horas').textContent=br(horas)+' h';const dias=Math.round(horas/8*10)/10;
+  $('r-dias').textContent=dias<1?'por mês':`por mês, cerca de ${br(dias)} ${dias<2?'dia':'dias'} de trabalho`;
   $('r-mes').textContent=reais(mes);$('r-ano').textContent=reais(mes*12);
  }
  f.addEventListener('input',calcular);calcular();

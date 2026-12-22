@@ -530,7 +530,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="simulador">
 <form id="conta" onsubmit="return false">
 <label>Pessoas na equipe <b id="o-pessoas">3</b><input type="range" name="pessoas" min="1" max="30" value="3"></label>
-<label><span>Tempo gasto por dia em atividades feitas manualmente <small>(por pessoa)</small></span> <b id="o-horas">2 h</b><input type="range" name="horas" min="0.5" max="6" step="0.5" value="2"></label>
+<label><span>Tempo gasto por dia em atividades feitas em telas <small>(por pessoa)</small></span> <b id="o-horas">2 h</b><input type="range" name="horas" min="0.5" max="6" step="0.5" value="2"></label>
 <label>Custo de uma hora de trabalho, com encargos <b id="o-custo">R$ 25</b><input type="range" name="custo" min="10" max="100" step="5" value="25"></label>
 <label>Estimativa de quanto disso um agente poderia assumir <b id="o-parte">40%</b><input type="range" name="parte" min="10" max="80" step="5" value="40"></label>
 </form>
@@ -712,7 +712,7 @@ const MENSAGEM = "Oi, Yuri! Vi o vídeo e quero saber como a IA pode trabalhar n
  const $=id=>document.getElementById(id),v=n=>+f.elements[n].value,br=n=>n.toLocaleString('pt-BR'),reais=n=>'R$ '+br(n);
  function calcular(){
   const manual=v('pessoas')*v('horas')*22,horas=Math.round(manual*v('parte')/10)/10,mes=Math.round(horas*v('custo')); // 22 dias úteis
-  $('r-conta').textContent=`${v('pessoas')} ${v('pessoas')>1?'pessoas':'pessoa'} × ${br(v('horas'))} h × 22 dias = ${br(manual)} h manuais por mês. O agente assume ${v('parte')}% disso.`;
+  $('r-conta').textContent=`${v('pessoas')} ${v('pessoas')>1?'pessoas':'pessoa'} × ${br(v('horas'))} h × 22 dias = ${br(manual)} h em telas por mês. O agente assume ${v('parte')}% disso.`;
   $('o-pessoas').textContent=v('pessoas');$('o-horas').textContent=br(v('horas'))+' h';
   $('o-custo').textContent=reais(v('custo'));$('o-parte').textContent=v('parte')+'%';
   $('r-horas').textContent=br(horas)+' h';const dias=Math.round(horas/8*10)/10;
